@@ -6,7 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y librsvg2-bin
-      - run: rsvg-convert -w 192 -h 192 icon.svg -o res/mipmap-xxxhdpi/ic_launcher.png
+      - run: mkdir -p res/mipmap-xxxhdpi && rsvg-convert -w 192 -h 192 icon.svg -o res/mipmap-xxxhdpi/ic_launcher.png
       - run: rustup target add aarch64-linux-android
       - run: cargo install cargo-apk --locked
       - run: ANDROID_NDK_ROOT="$ANDROID_NDK_LATEST_HOME" cargo apk build --lib
